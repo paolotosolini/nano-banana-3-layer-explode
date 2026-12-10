@@ -1,11 +1,17 @@
 # Layer Explode Viewer
 
+[![Demo: a photo split into layers, explored in 3D](docs/demo.webp)](docs/demo.mp4)
+
+*14-second demo. Click it for the full video ([docs/demo.mp4](docs/demo.mp4)).*
+
 Upload a photo. Nano Banana 3 (`gemini-nano-banana-3`) splits it into layers. You then explore those layers in 3D:
 
 - **Exploded view:** layers spread apart in depth. Drag to orbit, scroll to zoom, right-drag to pan.
 - **Front view:** the stack looks exactly like the original. Moving the mouse (or arrow keys / WASD, or phone tilt) moves the camera a little, and nearer layers shift more than farther ones.
 
 It handles flat photos and 360° equirectangular panoramas (see below).
+
+![Exploded view: six layers of a desert gas station, with the layer panel on the right](docs/screenshot-exploded.webp)
 
 ## Setup
 
