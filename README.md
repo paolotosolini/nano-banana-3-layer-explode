@@ -112,3 +112,7 @@ upload ─▶ normalize ─▶ analyze ─▶ decompose ─▶ cache/<hash>/ ─
 
 - **The API server doesn't auto-restart by default.** Some systems (cloud sync, backup or indexing tools) touch file metadata across a project folder. A file watcher treats that as an edit and restarts the server, which cuts off a paid call in progress. `npm run dev` therefore runs the server without watching; use `npm run dev:server:watch` if you want restarts.
 - Changing a prompt bumps `PIPELINE_VERSION` in `server/cache.ts`. Uploading an older image then counts as new (and costs a call); earlier results stay reachable from **Recent**.
+
+## License
+
+[MIT](LICENSE): free to use, copy, change and share.
