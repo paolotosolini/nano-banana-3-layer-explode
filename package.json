@@ -1,0 +1,32 @@
+{
+  "name": "layer-explode-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c cyan,magenta \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "tsx server/index.ts",
+    "dev:web": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test-layers": "tsx scripts/test-layers.ts",
+    "seed": "tsx scripts/seed-cache.ts",
+    "dev:server:watch": "tsx watch --clear-screen=false server/index.ts",
+    "start": "vite build && tsx server/index.ts",
+    "analyze": "tsx scripts/analyze.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.11",
+    "dotenv": "18.0.10",
+    "hono": "5.0.0",
+    "sharp": "0.35.6",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/three": "0.187.0",
+    "concurrently": "10.1.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}

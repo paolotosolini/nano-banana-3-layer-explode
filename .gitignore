@@ -1,0 +1,14 @@
+# Secrets
+.env
+
+# Generated
+cache/
+dist/
+node_modules/
+scratch/
+
+# Personal test photos
+samples/
+
+# macOS
+.DS_Store

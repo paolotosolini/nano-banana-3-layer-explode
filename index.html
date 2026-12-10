@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layer Explode Viewer</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="stage"></div>
+
+    <header class="topbar">
+      <button id="home" class="brand" type="button" title="Home: start screen and recent images">Layer Explode</button>
+      <button id="upload-btn" class="pill-btn" type="button">Upload</button>
+      <button id="recent-btn" class="pill-ghost" type="button" aria-haspopup="true" aria-expanded="false">Recent</button>
+      <div class="segmented" role="group" aria-label="View">
+        <button id="view-front" type="button" disabled>Front</button>
+        <button id="view-exploded" type="button" disabled>Exploded</button>
+      </div>
+    </header>
+
+    <div id="recent-pop" class="recent-pop" hidden role="dialog" aria-label="Recent images">
+      <div class="recent-head">Recent</div>
+      <ul class="recent-list"></ul>
+    </div>
+
+    <button id="panel-show" class="panel-show" type="button" hidden aria-label="Show panel">Layers</button>
+
+    <aside id="panel" class="panel" hidden>
+      <button id="panel-hide" class="icon-btn panel-hide" type="button" aria-label="Hide panel" title="Hide panel">»</button>
+      <section class="panel-section">
+        <div class="panel-row">
+          <label for="spread">Spread</label>
+          <output id="spread-value" for="spread">1.00×</output>
+        </div>
+        <input id="spread" type="range" min="0" max="2.5" step="0.01" value="1" title="Double-click to reset" />
+        <div class="panel-row panel-row-gap">
+          <label for="parallax">Parallax</label>
+          <output id="parallax-value" for="parallax">1.00×</output>
+        </div>
+        <input id="parallax" type="range" min="0" max="2" step="0.01" value="1" title="Double-click to reset" />
+        <p class="hint flat-only">Front view: move the mouse, or use the arrow keys / WASD.</p>
+        <p class="hint pano-only">Inside view: drag to look around, scroll to zoom. Move the mouse or use the arrow keys / WASD for parallax.</p>
+        <button id="tilt-btn" class="panel-btn" type="button" hidden>Use phone tilt</button>
+      </section>
+      <div class="panel-row panel-head">
+        <h2>Layers</h2>
+        <button id="reset-depths" class="text-btn" type="button">Reset depths</button>
+      </div>
+      <ol id="layer-list"></ol>
+      <button id="export-zip" class="panel-btn" type="button">Download layers (ZIP)</button>
+      <p class="hint keys"><kbd>F</kbd> front · <kbd>E</kbd> exploded · <kbd>Space</kbd> toggle<br />Exploded: drag to orbit, scroll to zoom, right-drag to pan</p>
+    </aside>
+
+    <div id="empty" class="empty-wrap">
+      <button id="empty-drop" class="empty" type="button">
+        <span class="empty-title">Drop an image here</span>
+        <span class="empty-sub">or click to choose a JPEG, PNG or WebP</span>
+      </button>
+      <div id="empty-recent" class="empty-recent" hidden>
+        <div class="recent-head">Recent</div>
+        <ul class="recent-list"></ul>
+      </div>
+    </div>
+
+    <div id="drop-overlay" class="drop-overlay" hidden><span>Drop to split into layers</span></div>
+
+    <div id="status" class="toast" hidden>
+      <span class="spinner"></span>
+      <span id="status-text"></span>
+      <span id="status-time" class="muted"></span>
+    </div>
+
+    <div id="error" class="toast toast-error" hidden role="alert">
+      <div>
+        <strong id="error-title"></strong>
+        <div id="error-message"></div>
+        <div id="error-detail" class="muted small"></div>
+      </div>
+      <button id="error-close" class="icon-btn" type="button" aria-label="Dismiss">×</button>
+    </div>
+
+    <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
