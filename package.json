@@ -29,5 +29,6 @@
     "typescript": "7.0.2",
     "vite": "8.4.2"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "author": "Paolo Tosolini <paolo@tosolini.com>"
 }
